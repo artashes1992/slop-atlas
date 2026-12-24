@@ -297,25 +297,30 @@ def findings_block(atlases: dict[str, dict], evals: dict[str, dict], ui: str = "
         return x[:1].upper() + x[1:]
     out = []
 
-    # dashes: same amount, different glyph
+    # dashes: same amount, different glyph. Dashes between words only (dash_em + dash_en + hyphen_as_dash = dash_any),
+    # as in the punctuation table and the dash chart; ranges like 10–15 are not dashes between words
+    def share(x: float) -> str:
+        t = f"{x:.1%}" if 0.995 <= x < 1 else f"{x:.0%}"
+        return t.replace(".", ",") if ru else t
+
     parts = []
     for lang in langs:
-        em, en_, hy = mark(lang, "em_dash"), mark(lang, "en_dash"), mark(lang, "hyphen_as_dash")
+        em, en_, hy = mark(lang, "dash_em"), mark(lang, "dash_en"), mark(lang, "hyphen_as_dash")
         ai_all, h_all = em[0] + en_[0] + hy[0], em[1] + en_[1] + hy[1]
         parts.append((lang, ai_all, h_all, em[0] / ai_all if ai_all else 0, em[1] / h_all if h_all else 0))
     lang, ai_all, h_all, em_ai, em_h = parts[0]
     if ru:
-        line = (f"**Выдаёт не тире, а его вид.** На страницах моделей {lang_name[lang][0]} {num(ai_all)} тире на 1000 слов, "
-                f"у людей {num(h_all)}. Но у моделей {em_ai:.0%} тире длинные «—», а у людей {em_h:.0%}: люди ставят и "
-                f"короткое «–», и дефис с пробелами.")
+        line = (f"**Выдаёт не тире, а его вид.** На страницах моделей {lang_name[lang][0]} {num(ai_all)} тире между словами "
+                f"на 1000 слов, у людей {num(h_all)}. Но у моделей {share(em_ai)} этих тире длинные «—», а у людей "
+                f"{share(em_h)}: люди ставят и короткое «–», и дефис с пробелами.")
         line += "".join(f" {cap(lang_name[lg][0])} у моделей {num(a)} тире на 1000 слов, у людей {num(h)}; длинных "
-                        f"{ea:.0%} и {eh:.0%}." for lg, a, h, ea, eh in parts[1:])
+                        f"{share(ea)} и {share(eh)}." for lg, a, h, ea, eh in parts[1:])
     else:
         line = (f"**The dash is not the tell, the glyph is.** Model pages {lang_name[lang][1]} have {num(ai_all)} dashes "
-                f"per 1000 words and human pages {num(h_all)}. But {em_ai:.0%} of model dashes are em dashes «—», "
-                f"against {em_h:.0%} for people, who also type «–» and a hyphen between spaces.")
-        line += "".join(f" {cap(lang_name[lg][1])}: {num(a)} and {num(h)} per 1000 words, {ea:.0%} and "
-                        f"{eh:.0%} of them em dashes." for lg, a, h, ea, eh in parts[1:])
+                f"between words per 1000 words and human pages {num(h_all)}. But {share(em_ai)} of model dashes are em "
+                f"dashes «—», against {share(em_h)} for people, who also type «–» and a hyphen between spaces.")
+        line += "".join(f" {cap(lang_name[lg][1])}: {num(a)} and {num(h)} per 1000 words, {share(ea)} and "
+                        f"{share(eh)} of them em dashes." for lg, a, h, ea, eh in parts[1:])
     out.append(line)
 
     # colons, exclamation and question marks

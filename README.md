@@ -9,7 +9,7 @@ Most lists of "AI words" are somebody's impressions. For this one I took web pag
 ![The strongest Russian tells: share of model pages vs share of human pages](docs/img/chart-ru.svg)
 
 <!-- findings -->
-- **The dash is not the tell, the glyph is.** Model pages in Russian have 12.2 dashes per 1000 words and human pages 11.9. But 95% of model dashes are em dashes «—», against 31% for people, who also type «–» and a hyphen between spaces. In English: 2.8 and 2.4 per 1000 words, 90% and 27% of them em dashes.
+- **The dash is not the tell, the glyph is.** Model pages in Russian have 11.6 dashes between words per 1000 words and human pages 11.6. But 99.8% of model dashes are em dashes «—», against 31% for people, who also type «–» and a hyphen between spaces. In English: 2.6 and 2.2 per 1000 words, 94% and 30% of them em dashes.
 - **Colons** are more common in model text: 2.1× in Russian (14.9 vs 7.1 per 1000 words); 2.1× in English (9.0 vs 4.3 per 1000 words). **Exclamation marks** are rarer: 1.4 vs 2.9 in Russian; 0.03 vs 1.2 in English.
 - **Notes to the requester.** In Russian, models often wrapped the page in a note to the person who asked: a preamble, an explanation or an offer to change something. Share of answers: Gemma 4 26B A4B 88%, Gemini 3.5 Flash-Lite 37%, Claude Sonnet 5.5 29%, Qwen 3.5 9B 2%. The notes are cut before counting.
 - **Density, Russian.** A typical human page has 2.8 tells per 1000 words, model pages 10.6 to 27.3. Even for Claude Sonnet 5.5, the hardest model to catch, 64% of pages are denser than 90% of human pages. AUC on held-out titles is 0.92; for a model left out of the search, 0.80 to 0.99.
