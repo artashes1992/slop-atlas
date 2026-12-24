@@ -92,6 +92,17 @@ class Report:
         }
 
 
+def plural_ru(n: int, one: str, few: str, many: str) -> str:
+    """plural_ru(1, "слово", "слова", "слов") -> «слово»; 3 -> «слова»; 5 -> «слов»."""
+    if n % 10 == 1 and n % 100 != 11:
+        return one
+    return few if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else many
+
+
+def num_ru(x: float, fmt: str = ".1f") -> str:
+    return format(x, fmt).replace(".", ",")
+
+
 def times_word(r: float) -> str:
     """«в 4 раза», «в 4.2 раза», «в 5 раз», «в 22 раза»."""
     if r != int(r):
@@ -155,11 +166,13 @@ def render(text: str, report: Report, color: bool) -> str:
 
 def summary(report: Report) -> str:
     if report.lang == "ru":
-        head = f"{len(report.matches)} шаблонов ИИ на {report.words} слов ({report.per_1000:.1f} на 1000 слов)"
+        n, w = len(report.matches), report.words
+        head = (f"{n} {plural_ru(n, 'шаблон', 'шаблона', 'шаблонов')} ИИ "
+                f"на {w} {plural_ru(w, 'слово', 'слова', 'слов')} ({num_ru(report.per_1000)} на 1000 слов)")
         base = report.baseline
         if base:
-            head += (f". В корпусе: у людей медиана {base['human_median']:.1f}, "
-                     f"90% людей ниже {base['human_p90']:.1f}, у ИИ медиана {base['ai_median']:.1f}.")
+            head += (f". В корпусе: у людей медиана {num_ru(base['human_median'])}, "
+                     f"90% людей ниже {num_ru(base['human_p90'])}, у ИИ медиана {num_ru(base['ai_median'])}.")
         rows = []
         seen = set()
         for m in report.matches:
@@ -167,8 +180,8 @@ def summary(report: Report) -> str:
                 continue
             seen.add(m.phrase)
             hint = f" → {m.hint}" if m.hint else ""
-            rows.append(f"  «{m.phrase}»: в {m.ratio:g} {times_word(m.ratio)} чаще у ИИ ({m.ai_share:.0%} ИИ-страниц, "
-                        f"{m.human_share:.1%} человеческих){hint}")
+            rows.append(f"  «{m.phrase}»: в {num_ru(m.ratio, 'g')} {times_word(m.ratio)} чаще у ИИ "
+                        f"({m.ai_share:.0%} ИИ-страниц, {num_ru(m.human_share * 100)}% человеческих){hint}")
         return head + ("\n" + "\n".join(rows) if rows else "")
     head = f"{len(report.matches)} AI tells in {report.words} words ({report.per_1000:.1f} per 1000 words)"
     base = report.baseline

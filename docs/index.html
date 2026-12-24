@@ -75,10 +75,10 @@ const UI = {
   ru: { title:"Какие фразы выдают ИИ в вашем тексте", lead:"Частоты измерены, а не придуманы. Мы брали страницы, которые люди писали до 2022 года, и просили модели написать страницы с теми же заголовками. Подсвечиваются фразы, которые у моделей встречаются в разы чаще, чем у людей. Это не детектор ИИ: человек тоже может так написать.",
         placeholder:"Вставьте текст на русском или английском…", check:"Проверить", example:"Пример текста модели", privacy:"Текст никуда не отправляется: проверка идёт в браузере.",
         colPhrase:"Фраза", colRatio:"Чаще у ИИ", colShares:"Страниц ИИ / людей", colHint:"Чем заменить", footer:"Данные, методика и проверка в CLI, pre-commit и как навык для Claude Code и Codex:",
-        score:(n,w,d)=>`${n} ${plural(n,"шаблон","шаблона","шаблонов")} на ${w} слов: ${d} на 1000 слов`,
+        score:(n,w,d)=>`${n} ${plural(n,"шаблон","шаблона","шаблонов")} на ${w} ${plural(w,"слово","слова","слов")}: ${String(d).replace(".",",")} на 1000 слов`,
         v0:"Как у типичной страницы, написанной человеком.", v1:"В пределах того, как пишут люди.", v2:"Больше, чем у 90% страниц людей.", v3:"Как у типичной страницы модели или больше.",
         hm:"медиана людей", hp:"90% людей", am:"медиана ИИ", you:"ваш текст", short:"Слишком короткий текст: вставьте хотя бы 100 слов.",
-        times:r=>{const n=Number(r); const raza=!Number.isInteger(n)||([2,3,4].includes(n%10)&&![12,13,14].includes(n%100)); return `в ${r} ${raza?"раза":"раз"}`;}, scaleNote:(lang)=>`Шкала по отложенной выборке корпуса (${lang==="ru"?"русский":"английский"}): сколько таких фраз на 1000 слов у людей и у моделей.` },
+        times:r=>{const n=Number(r); const raza=!Number.isInteger(n)||([2,3,4].includes(n%10)&&![12,13,14].includes(n%100)); return `в ${String(r).replace(".",",")} ${raza?"раза":"раз"}`;}, scaleNote:(lang)=>`Шкала по отложенной выборке корпуса (${lang==="ru"?"русский":"английский"}): сколько таких фраз на 1000 слов у людей и у моделей.` },
   en: { title:"Which phrases give your text away as AI", lead:"Measured, not guessed. We took pages people wrote before 2022 and asked models to write pages with the same titles. Highlighted phrases are the ones models use many times more often than people. This is not an AI detector: a person can write like this too.",
         placeholder:"Paste a text in English or Russian…", check:"Check", example:"Example model text", privacy:"Nothing leaves your browser.",
         colPhrase:"Phrase", colRatio:"More common in AI", colShares:"AI pages / human pages", colHint:"Try instead", footer:"Data, method, CLI, pre-commit hook and a skill for Claude Code and Codex:",
@@ -103,8 +103,8 @@ function check(text, a){
   return {words:toks.length, matches:out};
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function fmt(x){return (Math.round(x*10)/10).toString();}
-function pctf(x){return x>=0.1?Math.round(x*100)+"%":(Math.round(x*1000)/10)+"%";}
+function fmt(x){const s=(Math.round(x*10)/10).toString();return ui==="ru"?s.replace(".",","):s;}
+function pctf(x){const s=x>=0.1?Math.round(x*100)+"%":(Math.round(x*1000)/10)+"%";return ui==="ru"?s.replace(".",","):s;}
 async function run(){
   const text=document.getElementById("input").value; const T=UI[ui];
   const lang=detect(text); const a=await atlas(lang); const r=check(text,a);
