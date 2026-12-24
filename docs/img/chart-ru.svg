@@ -16,73 +16,73 @@
 <line class="g" x1="700.0" y1="56" x2="700.0" y2="460"/>
 <text class="m" x="700.0" y="478" text-anchor="middle">50%</text>
 <text x="238" y="82.0" text-anchor="end">не просто</text>
-<line class="l" x1="291.0" y1="78.0" x2="622.8" y2="78.0"/>
+<line class="l" x1="291.0" y1="78.0" x2="624.4" y2="78.0"/>
 <circle class="h" cx="291.0" cy="78.0" r="5"/>
-<circle class="a" cx="622.8" cy="78.0" r="5"/>
-<text class="m" x="632.8" y="82.0">8.8×</text>
+<circle class="a" cx="624.4" cy="78.0" r="5"/>
+<text class="m" x="634.4" y="82.0">8.9×</text>
 <text x="238" y="110.0" text-anchor="end">это не просто</text>
-<line class="l" x1="255.1" y1="106.0" x2="477.2" y2="106.0"/>
+<line class="l" x1="255.1" y1="106.0" x2="472.0" y2="106.0"/>
 <circle class="h" cx="255.1" cy="106.0" r="5"/>
-<circle class="a" cx="477.2" cy="106.0" r="5"/>
-<text class="m" x="487.2" y="110.0">36×</text>
+<circle class="a" cx="472.0" cy="106.0" r="5"/>
+<text class="m" x="482.0" y="110.0">35×</text>
 <text x="238" y="138.0" text-anchor="end">заключение</text>
-<line class="l" x1="273.0" y1="134.0" x2="430.6" y2="134.0"/>
+<line class="l" x1="273.0" y1="134.0" x2="428.9" y2="134.0"/>
 <circle class="h" cx="273.0" cy="134.0" r="5"/>
-<circle class="a" cx="430.6" cy="134.0" r="5"/>
-<text class="m" x="440.6" y="138.0">7.5×</text>
+<circle class="a" cx="428.9" cy="134.0" r="5"/>
+<text class="m" x="438.9" y="138.0">7.4×</text>
 <text x="238" y="166.0" text-anchor="end">требует</text>
-<line class="l" x1="301.3" y1="162.0" x2="465.7" y2="162.0"/>
+<line class="l" x1="301.3" y1="162.0" x2="470.2" y2="162.0"/>
 <circle class="h" cx="301.3" cy="162.0" r="5"/>
-<circle class="a" cx="465.7" cy="162.0" r="5"/>
-<text class="m" x="475.7" y="166.0">4.1×</text>
-<text x="238" y="194.0" text-anchor="end">понимание</text>
-<line class="l" x1="252.5" y1="190.0" x2="361.1" y2="190.0"/>
-<circle class="h" cx="252.5" cy="190.0" r="5"/>
-<circle class="a" cx="361.1" cy="190.0" r="5"/>
-<text class="m" x="371.1" y="194.0">29×</text>
-<text x="238" y="222.0" text-anchor="end">подход</text>
-<line class="l" x1="273.0" y1="218.0" x2="410.6" y2="218.0"/>
-<circle class="h" cx="273.0" cy="218.0" r="5"/>
-<circle class="a" cx="410.6" cy="218.0" r="5"/>
-<text class="m" x="420.6" y="222.0">6.7×</text>
+<circle class="a" cx="470.2" cy="162.0" r="5"/>
+<text class="m" x="480.2" y="166.0">4.2×</text>
+<text x="238" y="194.0" text-anchor="end">подход</text>
+<line class="l" x1="273.0" y1="190.0" x2="411.2" y2="190.0"/>
+<circle class="h" cx="273.0" cy="190.0" r="5"/>
+<circle class="a" cx="411.2" cy="190.0" r="5"/>
+<text class="m" x="421.2" y="194.0">6.7×</text>
+<text x="238" y="222.0" text-anchor="end">понимание</text>
+<line class="l" x1="252.5" y1="218.0" x2="354.4" y2="218.0"/>
+<circle class="h" cx="252.5" cy="218.0" r="5"/>
+<circle class="a" cx="354.4" cy="218.0" r="5"/>
+<text class="m" x="364.4" y="222.0">28×</text>
 <text x="238" y="250.0" text-anchor="end">делает</text>
-<line class="l" x1="293.6" y1="246.0" x2="443.6" y2="246.0"/>
+<line class="l" x1="293.6" y1="246.0" x2="441.5" y2="246.0"/>
 <circle class="h" cx="293.6" cy="246.0" r="5"/>
-<circle class="a" cx="443.6" cy="246.0" r="5"/>
-<text class="m" x="453.6" y="250.0">4.3×</text>
-<text x="238" y="278.0" text-anchor="end">фундамент</text>
-<line class="l" x1="250.0" y1="274.0" x2="338.0" y2="274.0"/>
-<circle class="h" cx="250.0" cy="274.0" r="5"/>
-<circle class="a" cx="338.0" cy="274.0" r="5"/>
-<text class="m" x="348.0" y="278.0">70×</text>
-<text x="238" y="306.0" text-anchor="end">современные</text>
-<line class="l" x1="288.4" y1="302.0" x2="419.7" y2="302.0"/>
-<circle class="h" cx="288.4" cy="302.0" r="5"/>
-<circle class="a" cx="419.7" cy="302.0" r="5"/>
-<text class="m" x="429.7" y="306.0">4.3×</text>
-<text x="238" y="334.0" text-anchor="end">добро пожаловать</text>
-<line class="l" x1="250.0" y1="330.0" x2="331.8" y2="330.0"/>
+<circle class="a" cx="441.5" cy="246.0" r="5"/>
+<text class="m" x="451.5" y="250.0">4.3×</text>
+<text x="238" y="278.0" text-anchor="end">современные</text>
+<line class="l" x1="288.4" y1="274.0" x2="415.9" y2="274.0"/>
+<circle class="h" cx="288.4" cy="274.0" r="5"/>
+<circle class="a" cx="415.9" cy="274.0" r="5"/>
+<text class="m" x="425.9" y="278.0">4.2×</text>
+<text x="238" y="306.0" text-anchor="end">фундамент</text>
+<line class="l" x1="250.0" y1="302.0" x2="329.7" y2="302.0"/>
+<circle class="h" cx="250.0" cy="302.0" r="5"/>
+<circle class="a" cx="329.7" cy="302.0" r="5"/>
+<text class="m" x="339.7" y="306.0">63×</text>
+<text x="238" y="334.0" text-anchor="end">пожаловать</text>
+<line class="l" x1="250.0" y1="330.0" x2="327.6" y2="330.0"/>
 <circle class="h" cx="250.0" cy="330.0" r="5"/>
-<circle class="a" cx="331.8" cy="330.0" r="5"/>
-<text class="m" x="341.8" y="334.0">65×</text>
-<text x="238" y="362.0" text-anchor="end">начинается</text>
-<line class="l" x1="275.6" y1="358.0" x2="385.5" y2="358.0"/>
-<circle class="h" cx="275.6" cy="358.0" r="5"/>
-<circle class="a" cx="385.5" cy="358.0" r="5"/>
-<text class="m" x="395.5" y="362.0">5.1×</text>
-<text x="238" y="390.0" text-anchor="end">важно понимать</text>
-<line class="l" x1="255.1" y1="386.0" x2="338.4" y2="386.0"/>
-<circle class="h" cx="255.1" cy="386.0" r="5"/>
-<circle class="a" cx="338.4" cy="386.0" r="5"/>
-<text class="m" x="348.4" y="390.0">14×</text>
-<text x="238" y="418.0" text-anchor="end">понимать</text>
-<line class="l" x1="270.5" y1="414.0" x2="373.9" y2="414.0"/>
-<circle class="h" cx="270.5" cy="414.0" r="5"/>
-<circle class="a" cx="373.9" cy="414.0" r="5"/>
-<text class="m" x="383.9" y="418.0">5.8×</text>
-<text x="238" y="446.0" text-anchor="end">уверенность</text>
-<line class="l" x1="262.8" y1="442.0" x2="354.6" y2="442.0"/>
-<circle class="h" cx="262.8" cy="442.0" r="5"/>
-<circle class="a" cx="354.6" cy="442.0" r="5"/>
-<text class="m" x="364.6" y="446.0">7.5×</text>
+<circle class="a" cx="327.6" cy="330.0" r="5"/>
+<text class="m" x="337.6" y="334.0">62×</text>
+<text x="238" y="362.0" text-anchor="end">каждое</text>
+<line class="l" x1="257.6" y1="358.0" x2="344.3" y2="358.0"/>
+<circle class="h" cx="257.6" cy="358.0" r="5"/>
+<circle class="a" cx="344.3" cy="358.0" r="5"/>
+<text class="m" x="354.3" y="362.0">11×</text>
+<text x="238" y="390.0" text-anchor="end">понимать</text>
+<line class="l" x1="270.5" y1="386.0" x2="371.8" y2="386.0"/>
+<circle class="h" cx="270.5" cy="386.0" r="5"/>
+<circle class="a" cx="371.8" cy="386.0" r="5"/>
+<text class="m" x="381.8" y="390.0">5.7×</text>
+<text x="238" y="418.0" text-anchor="end">важно понимать</text>
+<line class="l" x1="255.1" y1="414.0" x2="335.4" y2="414.0"/>
+<circle class="h" cx="255.1" cy="414.0" r="5"/>
+<circle class="a" cx="335.4" cy="414.0" r="5"/>
+<text class="m" x="345.4" y="418.0">14×</text>
+<text x="238" y="446.0" text-anchor="end">критически</text>
+<line class="l" x1="252.5" y1="442.0" x2="325.9" y2="442.0"/>
+<circle class="h" cx="252.5" cy="442.0" r="5"/>
+<circle class="a" cx="325.9" cy="442.0" r="5"/>
+<text class="m" x="335.9" y="446.0">20×</text>
 </svg>

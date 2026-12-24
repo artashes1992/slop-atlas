@@ -9,6 +9,11 @@ Most lists of "AI words" are somebody's impressions. For this one I took web pag
 ![The strongest Russian tells: share of model pages vs share of human pages](docs/img/chart-ru.svg)
 
 <!-- findings -->
+- **The dash is not the tell, the glyph is.** Model pages in Russian have 12.2 dashes per 1000 words and human pages 11.9. But 95% of model dashes are em dashes «—», against 31% for people, who also type «–» and a hyphen between spaces. In English: 2.8 and 2.4 per 1000 words, 90% and 27% of them em dashes.
+- **Colons** are more common in model text: 2.1× in Russian (14.9 vs 7.1 per 1000 words); 2.1× in English (9.0 vs 4.3 per 1000 words). **Exclamation marks** are rarer: 1.4 vs 2.9 in Russian; 0.03 vs 1.2 in English.
+- **Notes to the requester.** In Russian, models often wrapped the page in a note to the person who asked: a preamble, an explanation or an offer to change something. Share of answers: Gemma 4 26B A4B 88%, Gemini 3.5 Flash-Lite 37%, Claude Sonnet 5.5 29%, Qwen 3.5 9B 2%. The notes are cut before counting.
+- **Density, Russian.** A typical human page has 2.8 tells per 1000 words, model pages 10.6 to 27.3. Even for Claude Sonnet 5.5, the hardest model to catch, 64% of pages are denser than 90% of human pages. AUC on held-out titles is 0.92; for a model left out of the search, 0.80 to 0.99.
+- **Density, English.** A typical human page has 8.9 tells per 1000 words, model pages 24.5 to 59.7. Even for Claude Sonnet 5.5, the hardest model to catch, 70% of pages are denser than 90% of human pages. AUC on held-out titles is 0.92; for a model left out of the search, 0.83 to 0.99.
 <!-- /findings -->
 
 ## The strongest tells
@@ -18,6 +23,28 @@ Most lists of "AI words" are somebody's impressions. For this one I took web pag
 ### Russian
 
 <!-- top:ru -->
+| phrase | more often in AI text | AI pages | human pages |
+|---|---:|---:|---:|
+| не просто | 8.9× | 42% | 4.6% |
+| это не просто | 35× | 25% | 0.57% |
+| заключение | 7.4× | 20% | 2.6% |
+| требует | 4.2× | 24% | 5.7% |
+| подход | 6.7× | 18% | 2.6% |
+| понимание | 28× | 12% | 0.28% |
+| делает | 4.3× | 21% | 4.8% |
+| современные | 4.2× | 18% | 4.3% |
+| фундамент | 63× | 8.9% | 0% |
+| пожаловать | 62× | 8.6% | 0% |
+| каждое | 11× | 10% | 0.85% |
+| понимать | 5.7× | 14% | 2.3% |
+| важно понимать | 14× | 9.5% | 0.57% |
+| критически | 20× | 8.4% | 0.28% |
+| особое | 6.5× | 12% | 1.7% |
+| уверенность | 7.3× | 11% | 1.4% |
+| начинается | 4.8× | 14% | 2.9% |
+| добро | 13× | 8.9% | 0.57% |
+| шаг к | 51× | 7.1% | 0% |
+| разберем | 19× | 7.8% | 0.28% |
 <!-- /top:ru -->
 
 ### English
@@ -25,6 +52,28 @@ Most lists of "AI words" are somebody's impressions. For this one I took web pag
 ![The strongest English tells](docs/img/chart-en.svg)
 
 <!-- top:en -->
+| phrase | more often in AI text | AI pages | human pages |
+|---|---:|---:|---:|
+| whether you | 12× | 33% | 2.4% |
+| digital | 8.0× | 36% | 4.3% |
+| modern | 7.6× | 34% | 4.3% |
+| rather than | 6.3× | 34% | 5.3% |
+| whether you are | 96× | 23% | 0% |
+| landscape | 16× | 26% | 1.4% |
+| specific | 4.0× | 39% | 9.6% |
+| single | 4.5× | 31% | 6.7% |
+| human | 5.5× | 27% | 4.8% |
+| build | 5.1× | 28% | 5.3% |
+| merely | 12× | 20% | 1.4% |
+| than just | 68× | 16% | 0% |
+| remains | 6.0× | 24% | 3.8% |
+| journey | 8.1× | 21% | 2.4% |
+| quiet | 9.3× | 20% | 1.9% |
+| shift | 15× | 18% | 0.96% |
+| moment | 5.0× | 25% | 4.8% |
+| matters | 11× | 18% | 1.4% |
+| essential | 5.6× | 23% | 3.8% |
+| whether you are a | 61× | 14% | 0% |
 <!-- /top:en -->
 
 The full lists, with the share for every model and a rewrite hint, are in [results/ru/tells.csv](results/ru/tells.csv) and [results/en/tells.csv](results/en/tells.csv). Words that people use and models avoid are in [avoided.csv](results/ru/avoided.csv) ([English](results/en/avoided.csv)).
@@ -34,6 +83,19 @@ The full lists, with the share for every model and a rewrite hint, are in [resul
 Marks per 1000 words:
 
 <!-- punct -->
+| mark | RU models | RU people | EN models | EN people |
+|---|---:|---:|---:|---:|
+| em dash — | 11.6 | 3.7 | 2.5 | 0.7 |
+| en dash – | 0.6 | 4.5 | 0.3 | 0.9 |
+| hyphen typed as a dash ( - ) | 0.0 | 3.7 | 0.0 | 0.8 |
+| any dash between words (— or spaced – -) | 11.6 | 11.6 | 2.6 | 2.2 |
+| colon : | 14.9 | 7.1 | 9.0 | 4.3 |
+| semicolon ; | 1.8 | 1.4 | 2.3 | 1.3 |
+| exclamation ! | 1.4 | 2.9 | 0.0 | 1.2 |
+| question ? | 3.7 | 2.9 | 2.4 | 2.5 |
+| ellipsis … | 0.1 | 1.3 | 0.0 | 0.8 |
+| guillemets «» | 9.1 | 7.4 | 0.0 | 0.0 |
+| parentheses () | 5.4 | 5.0 | 2.0 | 4.2 |
 <!-- /punct -->
 
 ![Dashes per 1000 words: em dash, en dash and a hyphen typed as a dash, people vs each model](docs/img/dashes.svg)
@@ -88,6 +150,17 @@ repos:
 The tells were found on 70% of the titles. The numbers below are for the other 30%, which the search never saw.
 
 <!-- stats -->
+| | Russian | English |
+|---|---:|---:|
+| models | Claude Sonnet 5.5, Gemini 3.5 Flash-Lite, Gemma 4 26B A4B, Qwen 3.5 9B | Claude Sonnet 5.5, Gemma 4 26B A4B, Qwen 3.5 9B |
+| pages used to find the tells (model / human) | 266 / 351 | 214 / 209 |
+| held-out pages (model / human) | 141 / 149 | 99 / 91 |
+| tells in the atlas | 161 | 368 |
+| tells per 1000 words, human pages: median / 90th percentile | 2.8 / 8.6 | 8.9 / 17.5 |
+| tells per 1000 words, model pages: median | Claude Sonnet 5.5 10.6 · Gemini 3.5 Flash-Lite 18.9 · Gemma 4 26B A4B 27.3 · Qwen 3.5 9B 19.8 | Claude Sonnet 5.5 24.5 · Gemma 4 26B A4B 48.3 · Qwen 3.5 9B 59.7 |
+| model pages above the human 90th percentile | 80% | 81% |
+| AUC, model vs human page (held out) | 0.92 | 0.92 |
+| AUC on a model left out when finding the tells | Claude Sonnet 5.5 0.80 · Gemini 3.5 Flash-Lite 0.93 · Gemma 4 26B A4B 0.99 · Qwen 3.5 9B 0.96 | Claude Sonnet 5.5 0.83 · Gemma 4 26B A4B 0.96 · Qwen 3.5 9B 0.99 |
 <!-- /stats -->
 
 AUC is the chance that a random model page has a higher tell density than a random human page: 0.5 is a coin toss, 1.0 is a perfect split. The last row repeats the search without one model and tests on that model's pages. It shows whether the tells are shared by models or just one model's habits.

@@ -198,7 +198,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sources = [(f, Path(f).read_text(encoding="utf-8")) for f in args.files] or [("<stdin>", sys.stdin.read())]
+    sources = [(f, sys.stdin.read() if f == "-" else Path(f).read_text(encoding="utf-8")) for f in args.files] \
+        or [("<stdin>", sys.stdin.read())]
     color = not args.no_color and sys.stdout.isatty()
     failed = False
     reports = []

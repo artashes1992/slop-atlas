@@ -315,6 +315,10 @@
   },
   "a doctor": {
    "hint": "Safety boilerplate ('speak with a doctor'): keep only if the page needs it"
+  },
+  "architecture": {
+   "hint": "Metaphor (\"the architecture of…\"): say plainly how the thing is organized",
+   "category": "metaphor"
   }
  }
 }
