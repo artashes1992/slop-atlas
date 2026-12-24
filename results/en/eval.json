@@ -1,0 +1,217 @@
+{
+  "lang": "en",
+  "collected_pages_per_model": {
+    "claude-sonnet-5-5": 168,
+    "gemini-3-flash-preview": 9,
+    "gemma-4-26b-a4b-it": 80,
+    "qwen3.5:9b": 48
+  },
+  "models_in_atlas": [
+    "claude-sonnet-5-5",
+    "gemma-4-26b-a4b-it",
+    "qwen3.5:9b"
+  ],
+  "min_pages_per_model": 40,
+  "train": {
+    "ai_pages": 202,
+    "human_pages": 209,
+    "pages_per_model": {
+      "claude-sonnet-5-5": 112,
+      "gemma-4-26b-a4b-it": 57,
+      "qwen3.5:9b": 33
+    }
+  },
+  "test": {
+    "human": 91,
+    "claude-sonnet-5-5": 56,
+    "gemma-4-26b-a4b-it": 23,
+    "qwen3.5:9b": 15
+  },
+  "tells": 385,
+  "auc_all_models": 0.919,
+  "auc_per_model": {
+    "claude-sonnet-5-5": 0.882,
+    "gemma-4-26b-a4b-it": 0.961,
+    "qwen3.5:9b": 0.991
+  },
+  "auc_unseen_model": {
+    "claude-sonnet-5-5": {
+      "trained_on": [
+        "gemma-4-26b-a4b-it",
+        "qwen3.5:9b"
+      ],
+      "tells": 514,
+      "auc": 0.822
+    },
+    "gemma-4-26b-a4b-it": {
+      "trained_on": [
+        "claude-sonnet-5-5",
+        "qwen3.5:9b"
+      ],
+      "tells": 318,
+      "auc": 0.962
+    },
+    "qwen3.5:9b": {
+      "trained_on": [
+        "claude-sonnet-5-5",
+        "gemma-4-26b-a4b-it"
+      ],
+      "tells": 280,
+      "auc": 0.994
+    }
+  },
+  "per_1000_words": {
+    "human": {
+      "median": 9.46,
+      "p90": 18.48
+    },
+    "claude-sonnet-5-5": {
+      "median": 25.95,
+      "p90": 46.74
+    },
+    "gemma-4-26b-a4b-it": {
+      "median": 51.71,
+      "p90": 75.59
+    },
+    "qwen3.5:9b": {
+      "median": 58.14,
+      "p90": 78.54
+    }
+  },
+  "human_pages_with_zero_tells": 0.022,
+  "ai_pages_above_human_p90": 0.819,
+  "ai_pages_above_human_p90_per_model": {
+    "claude-sonnet-5-5": 0.732,
+    "gemma-4-26b-a4b-it": 0.957,
+    "qwen3.5:9b": 0.933
+  },
+  "punctuation": [
+    {
+      "mark": "em_dash",
+      "per_1000_words_ai": 2.48,
+      "per_1000_words_human": 0.66,
+      "ratio": 3.73,
+      "per_1000_claude-sonnet-5-5": 0.19,
+      "per_1000_gemma-4-26b-a4b-it": 4.93,
+      "per_1000_qwen3.5:9b": 2.33
+    },
+    {
+      "mark": "en_dash",
+      "per_1000_words_ai": 0.29,
+      "per_1000_words_human": 0.95,
+      "ratio": 0.31,
+      "per_1000_claude-sonnet-5-5": 0.37,
+      "per_1000_gemma-4-26b-a4b-it": 0.27,
+      "per_1000_qwen3.5:9b": 0.22
+    },
+    {
+      "mark": "hyphen_as_dash",
+      "per_1000_words_ai": 0.01,
+      "per_1000_words_human": 0.8,
+      "ratio": 0.02,
+      "per_1000_claude-sonnet-5-5": 0.0,
+      "per_1000_gemma-4-26b-a4b-it": 0.03,
+      "per_1000_qwen3.5:9b": 0.0
+    },
+    {
+      "mark": "dash_em",
+      "per_1000_words_ai": 2.48,
+      "per_1000_words_human": 0.66,
+      "ratio": 3.73,
+      "per_1000_claude-sonnet-5-5": 0.19,
+      "per_1000_gemma-4-26b-a4b-it": 4.93,
+      "per_1000_qwen3.5:9b": 2.33
+    },
+    {
+      "mark": "dash_en",
+      "per_1000_words_ai": 0.17,
+      "per_1000_words_human": 0.72,
+      "ratio": 0.24,
+      "per_1000_claude-sonnet-5-5": 0.2,
+      "per_1000_gemma-4-26b-a4b-it": 0.21,
+      "per_1000_qwen3.5:9b": 0.09
+    },
+    {
+      "mark": "dash_any",
+      "per_1000_words_ai": 2.66,
+      "per_1000_words_human": 2.19,
+      "ratio": 1.22,
+      "per_1000_claude-sonnet-5-5": 0.39,
+      "per_1000_gemma-4-26b-a4b-it": 5.17,
+      "per_1000_qwen3.5:9b": 2.42
+    },
+    {
+      "mark": "colon",
+      "per_1000_words_ai": 9.05,
+      "per_1000_words_human": 4.27,
+      "ratio": 2.12,
+      "per_1000_claude-sonnet-5-5": 8.16,
+      "per_1000_gemma-4-26b-a4b-it": 14.56,
+      "per_1000_qwen3.5:9b": 4.44
+    },
+    {
+      "mark": "semicolon",
+      "per_1000_words_ai": 2.2,
+      "per_1000_words_human": 1.32,
+      "ratio": 1.66,
+      "per_1000_claude-sonnet-5-5": 0.37,
+      "per_1000_gemma-4-26b-a4b-it": 3.3,
+      "per_1000_qwen3.5:9b": 2.92
+    },
+    {
+      "mark": "exclamation",
+      "per_1000_words_ai": 0.04,
+      "per_1000_words_human": 1.2,
+      "ratio": 0.04,
+      "per_1000_claude-sonnet-5-5": 0.08,
+      "per_1000_gemma-4-26b-a4b-it": 0.03,
+      "per_1000_qwen3.5:9b": 0.0
+    },
+    {
+      "mark": "question",
+      "per_1000_words_ai": 2.43,
+      "per_1000_words_human": 2.47,
+      "ratio": 0.98,
+      "per_1000_claude-sonnet-5-5": 2.08,
+      "per_1000_gemma-4-26b-a4b-it": 3.3,
+      "per_1000_qwen3.5:9b": 1.93
+    },
+    {
+      "mark": "ellipsis",
+      "per_1000_words_ai": 0.03,
+      "per_1000_words_human": 0.85,
+      "ratio": 0.05,
+      "per_1000_claude-sonnet-5-5": 0.0,
+      "per_1000_gemma-4-26b-a4b-it": 0.09,
+      "per_1000_qwen3.5:9b": 0.0
+    },
+    {
+      "mark": "guillemets",
+      "per_1000_words_ai": 0.0,
+      "per_1000_words_human": 0.0,
+      "ratio": 1.0,
+      "per_1000_claude-sonnet-5-5": 0.0,
+      "per_1000_gemma-4-26b-a4b-it": 0.0,
+      "per_1000_qwen3.5:9b": 0.0
+    },
+    {
+      "mark": "parentheses",
+      "per_1000_words_ai": 2.14,
+      "per_1000_words_human": 4.21,
+      "ratio": 0.51,
+      "per_1000_claude-sonnet-5-5": 0.94,
+      "per_1000_gemma-4-26b-a4b-it": 3.03,
+      "per_1000_qwen3.5:9b": 2.47
+    }
+  ],
+  "pages_with_notes_to_requester": {
+    "claude-sonnet-5-5": 0.232,
+    "gemma-4-26b-a4b-it": 0.175,
+    "qwen3.5:9b": 0.021
+  },
+  "answers_left_out_as_refusals": {
+    "claude-sonnet-5-5": 0.0,
+    "gemma-4-26b-a4b-it": 0.0,
+    "qwen3.5:9b": 0.0
+  }
+}

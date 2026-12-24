@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="382" viewBox="0 0 760 382" role="img" aria-label="Dashes between words per 1000 words, people vs models, split by how they were typed">
+<style>text{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}.m{fill:#656d76}.t{font-weight:600;font-size:15px}.s{font-weight:600}.e{fill:#cf222e}.n{fill:#d4a72c}.y{fill:#8c959f}@media (prefers-color-scheme:dark){text{fill:#e6edf3}.m{fill:#9198a1}.e{fill:#ff7b72}.n{fill:#e3b341}.y{fill:#9198a1}}</style>
+<text class="t" x="0" y="20">Dashes between words per 1000 words, by how they were typed</text>
+<rect class="e" x="0" y="34" width="12" height="12" rx="2"/>
+<text class="m" x="18" y="45">long dash —</text>
+<rect class="n" x="132" y="34" width="12" height="12" rx="2"/>
+<text class="m" x="150" y="45">short dash – with spaces</text>
+<rect class="y" x="368" y="34" width="12" height="12" rx="2"/>
+<text class="m" x="386" y="45">hyphen - with spaces</text>
+<text class="s" x="0" y="74">Russian</text>
+<text x="180" y="99" text-anchor="end">people</text>
+<rect class="e" x="190.0" y="87" width="123.7" height="17"/>
+<rect class="n" x="313.7" y="87" width="143.0" height="17"/>
+<rect class="y" x="456.7" y="87" width="126.1" height="17"/>
+<text class="m" x="590.8" y="100">11.6</text>
+<text x="180" y="125" text-anchor="end">Claude Sonnet 5.5</text>
+<rect class="e" x="190.0" y="113" width="383.9" height="17"/>
+<rect class="n" x="573.9" y="113" width="1.4" height="17"/>
+<rect class="y" x="575.3" y="113" width="1.4" height="17"/>
+<text class="m" x="584.7" y="126">11.4</text>
+<text x="180" y="151" text-anchor="end">Gemini 3.5 Flash-Lite</text>
+<rect class="e" x="190.0" y="139" width="394.8" height="17"/>
+<text class="m" x="592.8" y="152">11.7</text>
+<text x="180" y="177" text-anchor="end">Gemma 4 26B A4B</text>
+<rect class="e" x="190.0" y="165" width="510.0" height="17"/>
+<text class="m" x="708.0" y="178">15.1</text>
+<text x="180" y="203" text-anchor="end">Qwen 3.5 9B</text>
+<rect class="e" x="190.0" y="191" width="297.5" height="17"/>
+<text class="m" x="495.5" y="204">8.8</text>
+<text class="s" x="0" y="238">English</text>
+<text x="180" y="263" text-anchor="end">people</text>
+<rect class="e" x="190.0" y="251" width="22.4" height="17"/>
+<rect class="n" x="212.4" y="251" width="24.4" height="17"/>
+<rect class="y" x="236.8" y="251" width="27.1" height="17"/>
+<text class="m" x="271.9" y="264">2.2</text>
+<text x="180" y="289" text-anchor="end">Claude Sonnet 5.5</text>
+<rect class="e" x="190.0" y="277" width="6.4" height="17"/>
+<rect class="n" x="196.4" y="277" width="6.8" height="17"/>
+<text class="m" x="211.2" y="290">0.4</text>
+<text x="180" y="315" text-anchor="end">Gemma 4 26B A4B</text>
+<rect class="e" x="190.0" y="303" width="167.1" height="17"/>
+<rect class="n" x="357.1" y="303" width="7.1" height="17"/>
+<rect class="y" x="364.2" y="303" width="1.0" height="17"/>
+<text class="m" x="373.2" y="316">5.2</text>
+<text x="180" y="341" text-anchor="end">Qwen 3.5 9B</text>
+<rect class="e" x="190.0" y="329" width="79.0" height="17"/>
+<rect class="n" x="269.0" y="329" width="3.0" height="17"/>
+<text class="m" x="280.0" y="342">2.4</text>
+</svg>

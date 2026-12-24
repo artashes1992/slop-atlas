@@ -1,0 +1,26 @@
+{
+  "name": "slop-atlas",
+  "version": "0.1.0",
+  "description": "Find and fix the phrases that make Russian or English prose read as AI-written. The list is measured on human vs model pages, not written by hand.",
+  "author": {
+    "name": "Artashes Muradyan"
+  },
+  "homepage": "https://github.com/artashes1992/slop-atlas",
+  "repository": "https://github.com/artashes1992/slop-atlas",
+  "license": "MIT",
+  "keywords": ["ai-slop", "writing", "editing", "humanizer", "russian", "linter"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Slop Atlas",
+    "shortDescription": "Check a draft for measured AI tells and rewrite them.",
+    "longDescription": "Slop Atlas lists the phrases that models use many times more often than people, measured on pages with the same titles. The skill runs a small checker on the draft, rewrites the flagged phrases and stops when the text is within the human range.",
+    "developerName": "Artashes Muradyan",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://artashes1992.github.io/slop-atlas/",
+    "defaultPrompt": [
+      "Check README.md for AI tells and fix them",
+      "Проверь пост на шаблоны ИИ и перепиши их"
+    ]
+  }
+}

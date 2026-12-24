@@ -1,0 +1,25 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: published copies match the package data
+        run: |
+          for l in ru en; do
+            cmp slop_atlas/data/$l.json docs/data/$l.json
+            cmp slop_atlas/data/$l.json skills/slop-atlas/data/$l.json
+          done
+          cmp slop_atlas/checker.py skills/slop-atlas/checker.py

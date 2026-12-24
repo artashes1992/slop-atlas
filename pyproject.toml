@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slop-atlas"
+version = "0.1.0"
+description = "Measured phrases that AI-written text uses far more often than human text (Russian and English), with a checker, a web page and an agent skill."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Artashes Muradyan" }]
+keywords = ["ai-slop", "llm", "writing", "linter", "humanizer", "russian", "nlp"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Russian",
+  "Natural Language :: English",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+slop-atlas = "slop_atlas.checker:main"
+
+[project.urls]
+Homepage = "https://artashes1992.github.io/slop-atlas/"
+Repository = "https://github.com/artashes1992/slop-atlas"
+
+[tool.setuptools]
+packages = ["slop_atlas"]
+
+[tool.setuptools.package-data]
+slop_atlas = ["data/*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]
+
+[tool.ruff.lint.per-file-ignores]
+"pipeline/render.py" = ["E501"]  # long prose strings for the README

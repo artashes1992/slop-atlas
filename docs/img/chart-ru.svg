@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="486" viewBox="0 0 760 486" role="img" aria-label="Share of pages that use each phrase: people vs models (Russian)">
+<style>text{font:13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}.m{fill:#656d76}.g{stroke:#d8dee4}.l{stroke:#d0d7de;stroke-width:3}.h{fill:#8c959f}.a{fill:#cf222e}.t{font-weight:600;font-size:15px}@media (prefers-color-scheme:dark){text{fill:#e6edf3}.m{fill:#9198a1}.g{stroke:#30363d}.l{stroke:#3d444d}.h{fill:#9198a1}.a{fill:#ff7b72}}</style>
+<text class="t" x="0" y="20">Russian: share of pages that use the phrase</text>
+<circle class="h" cx="6" cy="40" r="5"/><text class="m" x="16" y="44">people, web pages before 2022</text>
+<circle class="a" cx="236" cy="40" r="5"/><text class="m" x="246" y="44">models, pages with the same titles</text>
+<line class="g" x1="250.0" y1="56" x2="250.0" y2="460"/>
+<text class="m" x="250.0" y="478" text-anchor="middle">0%</text>
+<line class="g" x1="340.0" y1="56" x2="340.0" y2="460"/>
+<text class="m" x="340.0" y="478" text-anchor="middle">10%</text>
+<line class="g" x1="430.0" y1="56" x2="430.0" y2="460"/>
+<text class="m" x="430.0" y="478" text-anchor="middle">20%</text>
+<line class="g" x1="520.0" y1="56" x2="520.0" y2="460"/>
+<text class="m" x="520.0" y="478" text-anchor="middle">30%</text>
+<line class="g" x1="610.0" y1="56" x2="610.0" y2="460"/>
+<text class="m" x="610.0" y="478" text-anchor="middle">40%</text>
+<line class="g" x1="700.0" y1="56" x2="700.0" y2="460"/>
+<text class="m" x="700.0" y="478" text-anchor="middle">50%</text>
+<text x="238" y="82.0" text-anchor="end">не просто</text>
+<line class="l" x1="291.0" y1="78.0" x2="622.8" y2="78.0"/>
+<circle class="h" cx="291.0" cy="78.0" r="5"/>
+<circle class="a" cx="622.8" cy="78.0" r="5"/>
+<text class="m" x="632.8" y="82.0">8.8×</text>
+<text x="238" y="110.0" text-anchor="end">это не просто</text>
+<line class="l" x1="255.1" y1="106.0" x2="477.2" y2="106.0"/>
+<circle class="h" cx="255.1" cy="106.0" r="5"/>
+<circle class="a" cx="477.2" cy="106.0" r="5"/>
+<text class="m" x="487.2" y="110.0">36×</text>
+<text x="238" y="138.0" text-anchor="end">заключение</text>
+<line class="l" x1="273.0" y1="134.0" x2="430.6" y2="134.0"/>
+<circle class="h" cx="273.0" cy="134.0" r="5"/>
+<circle class="a" cx="430.6" cy="134.0" r="5"/>
+<text class="m" x="440.6" y="138.0">7.5×</text>
+<text x="238" y="166.0" text-anchor="end">требует</text>
+<line class="l" x1="301.3" y1="162.0" x2="465.7" y2="162.0"/>
+<circle class="h" cx="301.3" cy="162.0" r="5"/>
+<circle class="a" cx="465.7" cy="162.0" r="5"/>
+<text class="m" x="475.7" y="166.0">4.1×</text>
+<text x="238" y="194.0" text-anchor="end">понимание</text>
+<line class="l" x1="252.5" y1="190.0" x2="361.1" y2="190.0"/>
+<circle class="h" cx="252.5" cy="190.0" r="5"/>
+<circle class="a" cx="361.1" cy="190.0" r="5"/>
+<text class="m" x="371.1" y="194.0">29×</text>
+<text x="238" y="222.0" text-anchor="end">подход</text>
+<line class="l" x1="273.0" y1="218.0" x2="410.6" y2="218.0"/>
+<circle class="h" cx="273.0" cy="218.0" r="5"/>
+<circle class="a" cx="410.6" cy="218.0" r="5"/>
+<text class="m" x="420.6" y="222.0">6.7×</text>
+<text x="238" y="250.0" text-anchor="end">делает</text>
+<line class="l" x1="293.6" y1="246.0" x2="443.6" y2="246.0"/>
+<circle class="h" cx="293.6" cy="246.0" r="5"/>
+<circle class="a" cx="443.6" cy="246.0" r="5"/>
+<text class="m" x="453.6" y="250.0">4.3×</text>
+<text x="238" y="278.0" text-anchor="end">фундамент</text>
+<line class="l" x1="250.0" y1="274.0" x2="338.0" y2="274.0"/>
+<circle class="h" cx="250.0" cy="274.0" r="5"/>
+<circle class="a" cx="338.0" cy="274.0" r="5"/>
+<text class="m" x="348.0" y="278.0">70×</text>
+<text x="238" y="306.0" text-anchor="end">современные</text>
+<line class="l" x1="288.4" y1="302.0" x2="419.7" y2="302.0"/>
+<circle class="h" cx="288.4" cy="302.0" r="5"/>
+<circle class="a" cx="419.7" cy="302.0" r="5"/>
+<text class="m" x="429.7" y="306.0">4.3×</text>
+<text x="238" y="334.0" text-anchor="end">добро пожаловать</text>
+<line class="l" x1="250.0" y1="330.0" x2="331.8" y2="330.0"/>
+<circle class="h" cx="250.0" cy="330.0" r="5"/>
+<circle class="a" cx="331.8" cy="330.0" r="5"/>
+<text class="m" x="341.8" y="334.0">65×</text>
+<text x="238" y="362.0" text-anchor="end">начинается</text>
+<line class="l" x1="275.6" y1="358.0" x2="385.5" y2="358.0"/>
+<circle class="h" cx="275.6" cy="358.0" r="5"/>
+<circle class="a" cx="385.5" cy="358.0" r="5"/>
+<text class="m" x="395.5" y="362.0">5.1×</text>
+<text x="238" y="390.0" text-anchor="end">важно понимать</text>
+<line class="l" x1="255.1" y1="386.0" x2="338.4" y2="386.0"/>
+<circle class="h" cx="255.1" cy="386.0" r="5"/>
+<circle class="a" cx="338.4" cy="386.0" r="5"/>
+<text class="m" x="348.4" y="390.0">14×</text>
+<text x="238" y="418.0" text-anchor="end">понимать</text>
+<line class="l" x1="270.5" y1="414.0" x2="373.9" y2="414.0"/>
+<circle class="h" cx="270.5" cy="414.0" r="5"/>
+<circle class="a" cx="373.9" cy="414.0" r="5"/>
+<text class="m" x="383.9" y="418.0">5.8×</text>
+<text x="238" y="446.0" text-anchor="end">уверенность</text>
+<line class="l" x1="262.8" y1="442.0" x2="354.6" y2="442.0"/>
+<circle class="h" cx="262.8" cy="442.0" r="5"/>
+<circle class="a" cx="354.6" cy="442.0" r="5"/>
+<text class="m" x="364.6" y="446.0">7.5×</text>
+</svg>

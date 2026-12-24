@@ -1,0 +1,6 @@
+- id: slop-atlas
+  name: slop-atlas (measured AI tells in prose)
+  description: Fails when a Markdown or text file has more AI tells per 1000 words than --max.
+  entry: slop-atlas --no-color --max 8
+  language: python
+  types_or: [markdown, plain-text, rst]

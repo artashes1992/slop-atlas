@@ -1,0 +1,320 @@
+{
+ "exclude_reason": "Topic words: in context they name what the pages are about, not how they are written.",
+ "exclude": [
+  "weather",
+  "text",
+  "lighting",
+  "wet",
+  "chains",
+  "models",
+  "code",
+  "steel",
+  "traffic",
+  "inventory",
+  "grief",
+  "healthcare",
+  "manufacturing",
+  "transport",
+  "transit",
+  "privacy",
+  "emergency",
+  "patient",
+  "compliance",
+  "geopolitical",
+  "hardware",
+  "pricing",
+  "consultation",
+  "algorithms",
+  "layout",
+  "kitchen",
+  "coffee",
+  "meal",
+  "holiday",
+  "coastal",
+  "residents",
+  "currency",
+  "linkedin",
+  "seasonal"
+ ],
+ "notes": {
+  "whether you": {
+   "hint": "Opener 'Whether you're an X or a Y': name your reader"
+  },
+  "whether you are": {
+   "hint": "Opener 'Whether you're an X or a Y': name your reader"
+  },
+  "whether you are a": {
+   "hint": "Opener 'Whether you're an X or a Y': name your reader"
+  },
+  "whether it": {
+   "hint": "Opener 'Whether you're an X or a Y': name your reader"
+  },
+  "digital": {
+   "hint": "Vague 'digital': name the tool or channel"
+  },
+  "the digital": {
+   "hint": "Vague 'digital': name the tool or channel"
+  },
+  "a digital": {
+   "hint": "Vague 'digital': name the tool or channel"
+  },
+  "digital landscape": {
+   "hint": "Vague 'digital': name the tool or channel"
+  },
+  "landscape": {
+   "hint": "Cliché 'landscape': name the market or field"
+  },
+  "landscape of": {
+   "hint": "Cliché 'landscape': name the market or field"
+  },
+  "modern": {
+   "hint": "Empty 'modern': give a year or a feature"
+  },
+  "the modern": {
+   "hint": "Empty 'modern': give a year or a feature"
+  },
+  "of modern": {
+   "hint": "Empty 'modern': give a year or a feature"
+  },
+  "of the modern": {
+   "hint": "Empty 'modern': give a year or a feature"
+  },
+  "journey": {
+   "hint": "Cliché 'journey': say what actually happens"
+  },
+  "the journey": {
+   "hint": "Cliché 'journey': say what actually happens"
+  },
+  "essential": {
+   "hint": "Intensifier: cut it or say why it matters"
+  },
+  "critical": {
+   "hint": "Intensifier: cut it or say why it matters"
+  },
+  "most critical": {
+   "hint": "Intensifier: cut it or say why it matters"
+  },
+  "the most critical": {
+   "hint": "Intensifier: cut it or say why it matters"
+  },
+  "is crucial": {
+   "hint": "Intensifier: cut it or say why it matters"
+  },
+  "is paramount": {
+   "hint": "Intensifier: cut it or say why it matters"
+  },
+  "paramount": {
+   "hint": "Intensifier: cut it or say why it matters"
+  },
+  "profound": {
+   "hint": "Intensifier: cut it or say why it matters"
+  },
+  "a profound": {
+   "hint": "Intensifier: cut it or say why it matters"
+  },
+  "t just": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "than just": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "not just": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "don t just": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "isn t just": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "aren t just": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "is more than just": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "than just a": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "is not merely": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "merely": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "merely a": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "t just about": {
+   "hint": "'Not just X, but Y': say Y directly"
+  },
+  "conclusion": {
+   "hint": "No 'Conclusion' heading: end on your last point"
+  },
+  "navigating": {
+   "hint": "Cliché 'navigate': say what the reader does"
+  },
+  "navigate": {
+   "hint": "Cliché 'navigate': say what the reader does"
+  },
+  "navigating the": {
+   "hint": "Cliché 'navigate': say what the reader does"
+  },
+  "you navigate": {
+   "hint": "Cliché 'navigate': say what the reader does"
+  },
+  "navigate the": {
+   "hint": "Cliché 'navigate': say what the reader does"
+  },
+  "an era": {
+   "hint": "Opener 'In an era / a world where…': start with the point"
+  },
+  "era": {
+   "hint": "Opener 'In an era / a world where…': start with the point"
+  },
+  "era of": {
+   "hint": "Opener 'In an era / a world where…': start with the point"
+  },
+  "era where": {
+   "hint": "Opener 'In an era / a world where…': start with the point"
+  },
+  "in a world": {
+   "hint": "Opener 'In an era / a world where…': start with the point"
+  },
+  "a world": {
+   "hint": "Opener 'In an era / a world where…': start with the point"
+  },
+  "world where": {
+   "hint": "Opener 'In an era / a world where…': start with the point"
+  },
+  "a world that": {
+   "hint": "Opener 'In an era / a world where…': start with the point"
+  },
+  "we live in": {
+   "hint": "Opener 'In an era / a world where…': start with the point"
+  },
+  "furthermore": {
+   "hint": "Formal connector: 'also', or nothing"
+  },
+  "ensuring": {
+   "hint": "'…, ensuring X' tail: say who does what"
+  },
+  "ensures": {
+   "hint": "'…, ensuring X' tail: say who does what"
+  },
+  "ensuring that": {
+   "hint": "'…, ensuring X' tail: say who does what"
+  },
+  "ensures that": {
+   "hint": "'…, ensuring X' tail: say who does what"
+  },
+  "resilience": {
+   "hint": "Abstract noun: say what holds up, and how"
+  },
+  "resilience and": {
+   "hint": "Abstract noun: say what holds up, and how"
+  },
+  "pillars": {
+   "hint": "Metaphor 'pillars': just list the things"
+  },
+  "bridge": {
+   "hint": "Metaphor 'bridge the gap': say what connects to what"
+  },
+  "gap between": {
+   "hint": "Metaphor 'bridge the gap': say what connects to what"
+  },
+  "the gap": {
+   "hint": "Metaphor 'bridge the gap': say what connects to what"
+  },
+  "this page": {
+   "hint": "The text talks about the page: give the content"
+  },
+  "web page": {
+   "hint": "The text talks about the page: give the content"
+  },
+  "this site": {
+   "hint": "The text talks about the page: give the content"
+  },
+  "page is": {
+   "hint": "The text talks about the page: give the content"
+  },
+  "embrace": {
+   "hint": "Cliché 'embrace': say what to do"
+  },
+  "embracing": {
+   "hint": "Cliché 'embrace': say what to do"
+  },
+  "roadmap": {
+   "hint": "Metaphor 'roadmap': list the steps"
+  },
+  "seamless": {
+   "hint": "Empty 'seamless': say what doesn't break"
+  },
+  "the art of": {
+   "hint": "Cliché 'the art of': cut it"
+  },
+  "the heart": {
+   "hint": "Cliché 'at the heart of': say what matters"
+  },
+  "at the heart of": {
+   "hint": "Cliché 'at the heart of': say what matters"
+  },
+  "fostering": {
+   "hint": "Cliché 'fostering': say what you do"
+  },
+  "utilize": {
+   "hint": "Use 'use'"
+  },
+  "complexities": {
+   "hint": "Vague 'complexities': name one"
+  },
+  "meticulous": {
+   "hint": "Empty praise: show the detail instead"
+  },
+  "quiet": {
+   "hint": "Literary filler: say it plainly"
+  },
+  "the quiet": {
+   "hint": "Literary filler: say it plainly"
+  },
+  "a quiet": {
+   "hint": "Literary filler: say it plainly"
+  },
+  "silence": {
+   "hint": "Literary filler: say it plainly"
+  },
+  "the silence": {
+   "hint": "Literary filler: say it plainly"
+  },
+  "or simply": {
+   "hint": "List formula 'X, Y, or simply Z'"
+  },
+  "welcome": {
+   "hint": "Start with the point, not a welcome"
+  },
+  "welcome to": {
+   "hint": "Start with the point, not a welcome"
+  },
+  "unlike": {
+   "hint": "Contrast with a straw man: give the real difference"
+  },
+  "unlike traditional": {
+   "hint": "Contrast with a straw man: give the real difference"
+  },
+  "ready to": {
+   "hint": "CTA 'Ready to…?': cut it"
+  },
+  "tailored to": {
+   "hint": "Empty 'tailored': say what is adjusted"
+  },
+  "rather than": {
+   "hint": "Contrast formula: just say what it is"
+  },
+  "rather than a": {
+   "hint": "Contrast formula: just say what it is"
+  },
+  "a doctor": {
+   "hint": "Safety boilerplate ('speak with a doctor'): keep only if the page needs it"
+  }
+ }
+}

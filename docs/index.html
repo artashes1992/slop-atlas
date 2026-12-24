@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slop Atlas: какие фразы выдают ИИ в тексте</title>
+<meta name="description" content="Вставьте текст и посмотрите, какие фразы в нём встречаются у ИИ в разы чаще, чем у людей. Частоты измерены на парах страниц с одинаковыми заголовками: текст человека до 2022 года против текста модели.">
+<meta property="og:title" content="Slop Atlas: какие фразы выдают ИИ в тексте">
+<meta property="og:description" content="Частоты измерены, а не придуманы: страницы людей до 2022 года против страниц моделей на те же заголовки. Русский и английский.">
+<style>
+  :root { --bg:#fbfaf7; --ink:#1d1c1a; --muted:#6b6860; --line:#e4e1d8; --mark:#c62828; --soft:#fdecea; --ok:#2e7d32; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151513; --ink:#ecebe6; --muted:#a19e95; --line:#2d2c28; --mark:#ff6b6b; --soft:#3a1d1d; --ok:#7bc47f; --card:#1c1c19; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:28px; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em; }
+  .lead { color:var(--muted); margin:0 0 22px; }
+  .lang { float:right; font-size:14px; }
+  .lang button { background:none; border:0; color:var(--muted); cursor:pointer; padding:2px 4px; font:inherit; }
+  .lang button.on { color:var(--ink); text-decoration:underline; }
+  textarea { width:100%; min-height:220px; padding:14px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:15px/1.55 inherit; resize:vertical; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 24px; align-items:center; }
+  .btn { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:7px 14px; cursor:pointer; font:inherit; font-size:14px; }
+  .btn.primary { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .note { color:var(--muted); font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:18px; }
+  .score { font-size:20px; font-weight:600; margin:0 0 4px; }
+  .verdict { color:var(--muted); margin:0 0 14px; }
+  .scale { position:relative; height:46px; margin:8px 0 4px; }
+  .scale .bar { position:absolute; top:18px; left:0; right:0; height:6px; border-radius:3px; background:linear-gradient(90deg,var(--ok),#e0b100 50%,var(--mark)); opacity:.35; }
+  .tick { position:absolute; top:0; transform:translateX(-50%); font-size:11px; color:var(--muted); white-space:nowrap; text-align:center; }
+  .tick i { display:block; width:2px; height:14px; margin:3px auto 0; background:var(--muted); }
+  .you { position:absolute; top:12px; width:18px; height:18px; border-radius:50%; background:var(--ink); transform:translateX(-50%); border:3px solid var(--bg); }
+  #text { white-space:pre-wrap; word-wrap:break-word; }
+  mark { background:var(--soft); color:inherit; border-bottom:2px solid var(--mark); padding:0 1px; cursor:help; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; }
+  td.num { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  footer { color:var(--muted); font-size:13px; margin-top:34px; }
+  a { color:inherit; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><button data-ui="ru" class="on">RU</button><button data-ui="en">EN</button></div>
+  <h1 data-t="title">Какие фразы выдают ИИ в вашем тексте</h1>
+  <p class="lead" data-t="lead">Частоты измерены, а не придуманы. Мы брали страницы, которые люди писали до 2022 года, и просили модели написать страницы с теми же заголовками. Подсвечиваются фразы, которые у моделей встречаются в разы чаще, чем у людей. Это не детектор ИИ: человек тоже может так написать.</p>
+  <textarea id="input" data-ph="placeholder" placeholder="Вставьте текст на русском или английском…"></textarea>
+  <div class="row">
+    <button class="btn primary" id="run" data-t="check">Проверить</button>
+    <button class="btn" id="example" data-t="example">Пример текста модели</button>
+    <span class="note" data-t="privacy">Текст никуда не отправляется: проверка идёт в браузере.</span>
+  </div>
+  <section id="out" class="hidden">
+    <div class="card">
+      <p class="score" id="score"></p>
+      <p class="verdict" id="verdict"></p>
+      <div class="scale" id="scale"></div>
+      <div class="note" id="scaleNote"></div>
+    </div>
+    <div class="card"><div id="text"></div></div>
+    <div class="card">
+      <table><thead><tr><th data-t="colPhrase">Фраза</th><th data-t="colRatio">Чаще у ИИ</th><th data-t="colShares">Страниц ИИ / людей</th><th data-t="colHint">Чем заменить</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+  <footer>
+    <span data-t="footer">Данные, методика и проверка в CLI, pre-commit и как навык для Claude Code и Codex:</span>
+    <a href="https://github.com/artashes1992/slop-atlas">github.com/artashes1992/slop-atlas</a>
+  </footer>
+</main>
+<script>
+const UI = {
+  ru: { title:"Какие фразы выдают ИИ в вашем тексте", lead:"Частоты измерены, а не придуманы. Мы брали страницы, которые люди писали до 2022 года, и просили модели написать страницы с теми же заголовками. Подсвечиваются фразы, которые у моделей встречаются в разы чаще, чем у людей. Это не детектор ИИ: человек тоже может так написать.",
+        placeholder:"Вставьте текст на русском или английском…", check:"Проверить", example:"Пример текста модели", privacy:"Текст никуда не отправляется: проверка идёт в браузере.",
+        colPhrase:"Фраза", colRatio:"Чаще у ИИ", colShares:"Страниц ИИ / людей", colHint:"Чем заменить", footer:"Данные, методика и проверка в CLI, pre-commit и как навык для Claude Code и Codex:",
+        score:(n,w,d)=>`${n} ${plural(n,"шаблон","шаблона","шаблонов")} на ${w} слов: ${d} на 1000 слов`,
+        v0:"Как у типичной страницы, написанной человеком.", v1:"В пределах того, как пишут люди.", v2:"Больше, чем у 90% страниц людей.", v3:"Как у типичной страницы модели или больше.",
+        hm:"медиана людей", hp:"90% людей", am:"медиана ИИ", you:"ваш текст", short:"Слишком короткий текст: вставьте хотя бы 100 слов.",
+        times:r=>{const n=Number(r); const raza=!Number.isInteger(n)||([2,3,4].includes(n%10)&&![12,13,14].includes(n%100)); return `в ${r} ${raza?"раза":"раз"}`;}, scaleNote:(lang)=>`Шкала по отложенной выборке корпуса (${lang==="ru"?"русский":"английский"}): сколько таких фраз на 1000 слов у людей и у моделей.` },
+  en: { title:"Which phrases give your text away as AI", lead:"Measured, not guessed. We took pages people wrote before 2022 and asked models to write pages with the same titles. Highlighted phrases are the ones models use many times more often than people. This is not an AI detector: a person can write like this too.",
+        placeholder:"Paste a text in English or Russian…", check:"Check", example:"Example model text", privacy:"Nothing leaves your browser.",
+        colPhrase:"Phrase", colRatio:"More common in AI", colShares:"AI pages / human pages", colHint:"Try instead", footer:"Data, method, CLI, pre-commit hook and a skill for Claude Code and Codex:",
+        score:(n,w,d)=>`${n} tell${n===1?"":"s"} in ${w} words: ${d} per 1000 words`,
+        v0:"Like a typical human-written page.", v1:"Within the human range.", v2:"More than 90% of human pages.", v3:"At or above a typical model page.",
+        hm:"human median", hp:"90% of humans", am:"AI median", you:"your text", short:"Too short: paste at least 100 words.",
+        times:r=>`${r}×`, scaleNote:(lang)=>`Scale from the held-out part of the ${lang==="ru"?"Russian":"English"} corpus: such phrases per 1000 words in human and model pages.` }
+};
+let ui = (navigator.language||"ru").startsWith("ru") ? "ru" : "en";
+const atlases = {};
+const WORD = /[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu;
+function plural(n,a,b,c){const m10=n%10,m100=n%100;return m10===1&&m100!==11?a:m10>=2&&m10<=4&&(m100<12||m100>14)?b:c;}
+function detect(t){const l=t.match(/\p{L}/gu)||[];if(!l.length)return"en";const c=l.filter(x=>/[а-яё]/i.test(x)).length;return c/l.length>0.5?"ru":"en";}
+async function atlas(lang){ if(!atlases[lang]){ const r=await fetch(`data/${lang}.json`); atlases[lang]=await r.json(); } return atlases[lang]; }
+function check(text, a){
+  const index=new Map(a.tells.map(t=>[t.phrase,t]));
+  const toks=[...text.matchAll(WORD)].map(m=>({s:m.index,e:m.index+m[0].length,w:m[0].toLowerCase().replaceAll("ё","е")}));
+  const out=[]; let i=0;
+  while(i<toks.length){ let hit=null;
+    for(let n=Math.min(4,toks.length-i);n>0;n--){ const key=toks.slice(i,i+n).map(t=>t.w).join(" "); if(index.has(key)){hit=[n,index.get(key)];break;} }
+    if(hit){ const [n,t]=hit; out.push({s:toks[i].s,e:toks[i+n-1].e,t}); i+=n; } else i++; }
+  return {words:toks.length, matches:out};
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function fmt(x){return (Math.round(x*10)/10).toString();}
+function pctf(x){return x>=0.1?Math.round(x*100)+"%":(Math.round(x*1000)/10)+"%";}
+async function run(){
+  const text=document.getElementById("input").value; const T=UI[ui];
+  const lang=detect(text); const a=await atlas(lang); const r=check(text,a);
+  const out=document.getElementById("out"); out.classList.remove("hidden");
+  if(r.words<100){ document.getElementById("score").textContent=T.short; document.getElementById("verdict").textContent=""; document.getElementById("scale").innerHTML=""; document.getElementById("scaleNote").textContent=""; document.getElementById("text").innerHTML=""; document.getElementById("rows").innerHTML=""; return; }
+  const d=r.matches.length/r.words*1000, b=a.baseline;
+  document.getElementById("score").textContent=T.score(r.matches.length,r.words,fmt(d));
+  document.getElementById("verdict").textContent= d<=b.human_median?T.v0: d<=b.human_p90?T.v1: d<b.ai_median?T.v2:T.v3;
+  const max=Math.max(b.ai_median*1.6,d*1.1,1); const at=x=>Math.min(100,x/max*100)+"%";
+  document.getElementById("scale").innerHTML=`<div class="bar"></div>`+
+    [[b.human_median,T.hm],[b.human_p90,T.hp],[b.ai_median,T.am]].map(([x,l])=>`<div class="tick" style="left:${at(x)}">${l}: ${fmt(x)}<i></i></div>`).join("")+
+    `<div class="you" style="left:${at(d)}" title="${T.you}: ${fmt(d)}"></div>`;
+  document.getElementById("scaleNote").textContent=T.scaleNote(lang);
+  let html="",cur=0;
+  for(const m of r.matches){ html+=esc(text.slice(cur,m.s)); const tip=`${T.times(m.t.ratio)} · AI ${pctf(m.t.ai_share)} / human ${pctf(m.t.human_share)}${m.t.hint?" · "+m.t.hint:""}`; html+=`<mark title="${esc(tip)}">${esc(text.slice(m.s,m.e))}</mark>`; cur=m.e; }
+  html+=esc(text.slice(cur)); document.getElementById("text").innerHTML=html;
+  const seen=new Map(); for(const m of r.matches){ const k=m.t.phrase; seen.set(k,{t:m.t,n:(seen.get(k)?.n||0)+1}); }
+  document.getElementById("rows").innerHTML=[...seen.values()].sort((x,y)=>y.t.ratio-x.t.ratio).map(({t,n})=>
+    `<tr><td>${esc(t.phrase)}${n>1?` <span class="note">×${n}</span>`:""}</td><td class="num">${T.times(t.ratio)}</td><td class="num">${pctf(t.ai_share)} / ${pctf(t.human_share)}</td><td>${esc(t.hint||"")}</td></tr>`).join("");
+}
+function setUI(l){ ui=l; const T=UI[l]; document.documentElement.lang=l;
+  document.querySelectorAll("[data-t]").forEach(e=>{ const v=T[e.dataset.t]; if(typeof v==="string") e.textContent=v; });
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=T[e.dataset.ph]);
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.ui===l));
+  if(!document.getElementById("out").classList.contains("hidden")) run(); }
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setUI(b.dataset.ui));
+document.getElementById("run").onclick=run;
+document.getElementById("example").onclick=async()=>{ const lang=ui; const a=await atlas(lang); document.getElementById("input").value=a.example||""; run(); };
+const hash=location.hash.match(/^#example(?:-(ru|en))?$/);
+if(hash){ if(hash[1]) ui=hash[1]; setUI(ui); document.getElementById("example").click(); } else setUI(ui);
+</script>
+</body>
+</html>
